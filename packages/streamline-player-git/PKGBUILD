@@ -66,10 +66,12 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
 
-    # What `cargo tauri build` does without bundling: the web UI first, then
-    # the app with tauri/custom-protocol, which serves the UI embedded in the
-    # binary instead of loading the dev server.
-    pnpm build
+    # What `cargo tauri build` does without bundling: the UI first, then the
+    # app with tauri/custom-protocol, which serves the UI embedded in the
+    # binary instead of loading the dev server. TAURI_ENV_PLATFORM, which the
+    # Tauri CLI would set, selects the native UI; without it Vite builds the
+    # web player, which takes its own origin (localhost) as the server.
+    TAURI_ENV_PLATFORM=linux pnpm build
     cargo build --frozen --release -p streamline-player \
         --features tauri/custom-protocol
 }
