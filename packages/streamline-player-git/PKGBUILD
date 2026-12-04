@@ -79,8 +79,10 @@ package() {
 
     install -D -m755 target/release/streamline-player \
         "${pkgdir}/usr/bin/streamline-player"
+    # Named after the app ID (tauri.conf.json identifier): the desktop portal
+    # and Wayland compositors match the window to its entry by that name.
     install -D -m644 "${srcdir}/${_pkgname}.desktop" \
-        "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+        "${pkgdir}/usr/share/applications/com.datahearth.streamline-player.desktop"
 
     local _size
     for _size in 32 64 128; do
