@@ -70,7 +70,8 @@ makedepends=(
     'curl'
     'dpkg'
     'gnupg'
-    'nodejs'
+    # Upstream's install-deps.sh requires Node.js 20 or newer.
+    'nodejs>=20'
     # install.sh repacks app.asar to apply its enabled feature descriptors.
     # Left alone it would npx-download @electron/asar at build time; prepare()
     # points CODEX_ASAR_BIN at the packaged CLI instead.
@@ -113,7 +114,9 @@ prepare() {
     export CODEX_INSTALL_DIR="$srcdir/codex-app"
     export CODEX_ASAR_BIN=/usr/bin/asar
 
-    ./install.sh
+    # /usr/bin first, so the pacman nodejs above runs rather than an older one
+    # from a version manager (nvm, fnm, asdf) earlier on the user's PATH.
+    PATH="/usr/bin:$PATH" ./install.sh
 }
 
 # Reports the version of the app that was actually built, from the deb Version
